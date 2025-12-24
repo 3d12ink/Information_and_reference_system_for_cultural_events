@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="alerts">
+  <div class="alert alert-success" th:if="${message}" th:text="${message}"></div>
+
+  <div class="alert alert-success" th:if="${param.registered}">
+    Регистрация успешно завершена. Войдите в систему.
+  </div>
+
+  <div class="alert alert-danger" th:if="${param.blocked}">
+    Вход невозможен: учётная запись заблокирована администратором.
+    <span class="d-block">При необходимости обратитесь к администратору системы.</span>
+  </div>
+
+  <div class="alert alert-danger" th:if="${param.error} and (param.blocked == null)">
+    Неверные логин или пароль.
+  </div>
+
+  <div class="alert alert-info" th:if="${param.logout}">
+    Вы вышли из системы.
+  </div>
+
+  <div class="alert alert-danger" th:if="${registerError}" th:text="${registerError}"></div>
+</div>
+</body>
+</html>
